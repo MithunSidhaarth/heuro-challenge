@@ -1,0 +1,62 @@
+========================================================================
+Q1. Who owns the selected parcel/khasra according to the source data?
+  Virendra Kumar Chauhan (विरेन्द्र कुमार चौहान), guardian: Sukhveer Singh, individual, share 62/250 = 24.8%, area share 0.0062 ha
+  Chauhal Singh (चौहल सिंह), guardian: Charan Singh, individual, share 42/250 = 16.8%, area share 0.0 ha
+  Ajit Singh (अजीत सिंह), guardian: Sardar Singh, individual, share 21/250 = 8.4%, area share 0.0 ha
+  Jabar Singh (जबर सिहं), guardian: Rajendrapal, individual, share 21/250 = 8.4%, area share 0.0 ha
+  Rajiv Kumar (राजीव कुमार), guardian: Sardar Singh, individual, share 21/250 = 8.4%, area share 0.0021 ha
+  Smt. Shanti Devi (श्रीमति शान्ति देवी), guardian: Sardar Singh, individual, share 21/250 = 8.4%, area share 0.0021 ha
+  Pushpendra (पुष्पेन्दर), guardian: Rajendrapal, individual, share 20/250 = 8.0%, area share 0.002 ha
+  Bhup Singh (भूप सिहं), guardian: Salekchand, individual, share 10/250 = 4.0%, area share 0.001 ha
+  Ran Singh (रण सिहं), guardian: Salekchand, individual, share 10/250 = 4.0%, area share 0.001 ha
+  Sanjeev Chauhan (संजीव चौहान), guardian: Dharampal, individual, share 5/250 = 2.0%, area share 0.0005 ha
+  Ankit Chauhan (अंकित चौहान), guardian: Brajbhushan, individual, share 4/250 = 1.6%, area share 0.0 ha
+  Smt. Brajbala (श्रीमति ब्रजबाला), guardian: Brajbhushan, individual, share 4/250 = 1.6%, area share 0.0004 ha
+  Deepakshi Chauhan (दीपाक्षी चौहान), guardian: daughter of Brajbhushan, individual, share 3/250 = 1.2%, area share 0.0003 ha
+  Avantika (minor, age 8) (अवंतिका नाबा0 आयु 8 वर्ष), guardian: Sandeep Chauhan, c/o Smt. Anuradha Chauhan (mother), individual_minor_under_guardianship, share 2/250 = 0.8%, area share 0.0 ha
+  Vedant (minor, age 5) (वेदांत नाबा0 आयु 5 वर्ष), guardian: Sandeep Chauhan, c/o Smt. Anuradha Chauhan (mother), individual_minor_under_guardianship, share 2/250 = 0.8%, area share 0.0002 ha
+  Smt. Anuradha Chauhan (श्रीमति अनुराधा चौहान), guardian: Sandeep Chauhan, individual, share 2/250 = 0.8%, area share 0.0002 ha
+========================================================================
+Q2. Recorded area and normalized unit
+  0.025 hectare (gata 1186610798000012)  [original: '0.025000 हे०' -> 0.025 hectare]
+========================================================================
+Q3. Village / tehsil / district with official codes
+  village   Mataur          (मटौर)  code 118661
+  tehsil    Sardhana        (सरधना)  code 00732
+  state     Uttar Pradesh   (उत्तर प्रदेश)  code 09
+  district  Meerut          (मेरठ)  code 138
+  Village code cross-verified against UP GeoDashboard public report (khatauni digitized, geo-referenced).
+========================================================================
+Q4. Mapped infrastructure nearby, with approximate distance
+    0.9 km  RailwayLine     Eastern Dedicated Freight Corridor [rail]
+   1.75 km  RailwayStation  Daurala [station]
+   1.78 km  Road            Underpass [unclassified]
+   1.89 km  Road            NH-334 (alt: NH-58) [trunk]
+   2.09 km  Road            MDR101W [secondary]
+   3.18 km  RailwayLine     Modipuram Depot [construction]
+   3.32 km  RailwayStation  New Sakoti [station]
+========================================================================
+Q5. NASA climate / EO metrics for the parcel coordinates (Oct 2026)
+  31 daily observations, NASA POWER at 29.13776 N, 77.71622 E
+  T2M min/avg/max: 20.9 / 23.58 / 25.8 deg C
+  Total precipitation: 58.8 mm ; mean solar irradiance: 15.8 kWh/m2/day
+  EO reference: NASA GIBS MODIS Terra true-colour tile 2026-10-15 (data/raw/gibs_modis_mataur_2026-10-15.png)
+========================================================================
+Q6. Relationship graph for the selected parcel (from kg_edge)
+  P_118661_798 --has_climate_observation-->  x31
+  P_118661_798 --has_khasra-->  x1
+  P_118661_798 --has_khata-->  x1
+  P_118661_798 --has_mutation-->  x2
+  P_118661_798 --located_in-->  x1
+  P_118661_798 --near-->  x7
+  P_118661_798 --observed_in-->  x1
+  P_118661_798 --owned_by-->  x16
+  Sample edges:
+    --owned_by--> OWN_00155_01
+    --owned_by--> OWN_00155_02
+    --owned_by--> OWN_00155_03
+    --owned_by--> OWN_00155_04
+    --owned_by--> OWN_00155_05
+    --owned_by--> OWN_00155_06
+    --owned_by--> OWN_00155_07
+    --owned_by--> OWN_00155_08

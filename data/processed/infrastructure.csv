@@ -1,0 +1,9 @@
+asset_id,asset_type,name,alt_name,ref,osm_class,center_lat,center_lon,distance_km_from_parcel
+OSM_way_1303842024,RailwayLine,Eastern Dedicated Freight Corridor,,,rail,29.166975,77.713725,0.9
+OSM_node_6125521634,RailwayStation,Daurala,,DRLA,station,29.123939,77.707651,1.75
+OSM_way_1303842030,Road,Underpass,,,unclassified,29.153493,77.712854,1.78
+OSM_way_105776126,Road,NH-334,NH-58,NH334,trunk,29.121051,77.712538,1.89
+OSM_way_1337329009,Road,MDR101W,,MDR101W,secondary,29.123153,77.702662,2.09
+OSM_node_7944688624,RailwayLine,Modipuram Depot,,,construction,29.110261,77.707234,3.18
+OSM_way_1469763340,RailwayStation,New Sakoti,,,station,29.167487,77.713622,3.32
+OSM_way_328702919,WaterBody,Kali Nadi,,,river,29.036542,77.771257,12.46

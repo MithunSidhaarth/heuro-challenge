@@ -1,0 +1,2 @@
+image_id,source,layer,date,bbox,file
+GIBS_MODIS_2026-10-15,NASA GIBS,MODIS_Terra_CorrectedReflectance_TrueColor,2026-10-15,"29.09,77.67,29.19,77.77",data/raw/gibs_modis_mataur_2026-10-15.png

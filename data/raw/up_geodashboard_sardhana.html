@@ -1,0 +1,7216 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Digitization of Cadastral Maps and Geo Referencing | Public Report</title>
+	<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+	
+    <link rel="stylesheet" href="/GeoDashboard/vendor/bootstrap/css/bootstrap.min.css" />
+    <!-- Custom styles for this template -->
+    <link rel="stylesheet" href="/GeoDashboard/css/base.css" />
+    <link rel="stylesheet" href="/GeoDashboard/css/base-responsive.css" />
+    <link rel="stylesheet" href="/GeoDashboard/css/animate.min.css" />
+    <link rel="stylesheet" href="/GeoDashboard/css/slicknav.min.css" />
+    <link rel="stylesheet" href="/GeoDashboard/css/font-awesome.min.css" />
+    <link href="/GeoDashboard/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
+    <script src="/GeoDashboard/js/popper.min.js"></script>
+</head>
+<style>
+.error {
+	color:red;
+	font-size: 12px;
+}
+.bar1, .bar2, .bar3 {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+    margin: 5px 0;
+    transition: 0.4s;
+}
+
+.change .bar1 {
+  	-webkit-transform: rotate(-45deg) translate(-5px, 5px);
+  	transform: rotate(-45deg) translate(-5px, 5px);
+}
+
+.change .bar2 {opacity: 0;}
+
+.change .bar3 {
+  	-webkit-transform: rotate(45deg) translate(-5px, -7px);
+  	transform: rotate(45deg) translate(-5px, -7px);
+}
+
+#b-homedb {
+	min-height: 457px;
+}
+.container-fluid {
+	width:90%;
+}
+.globalnav-bg, .footer-bs {
+    background-color: #dbdbaa!important;
+}
+th {
+	white-space: break-word;
+}
+
+</style>
+<body>
+	<div style="display:none;">
+		<h1>Heading1</h1><h2>Heading2</h2>
+	</div>
+	
+	<!-- Accessibility -->
+	<div class="container-fluid d-flex clearfix" id="b-accessibility">
+		<div class="b-ministryname">
+			<div class="text-right d-inline-block font-weight-bold b-acc-goi pr-sm-2">
+				<span>उत्तर प्रदेश सरकार</span>
+			</div>
+			<div class="d-inline-block font-weight-bold b-acc-ministry pl-sm-2">
+				<span>Government of Uttar Pradesh</span>
+			</div>
+		</div>
+		
+		<div class="ml-auto d-flex b-acc-icons">
+			<div class="align-self-center">
+
+				<div class="d-inline-block h-100 px-3">
+					<img src="/GeoDashboard/images/icons/ico-site-search.png" alt="site search icon" title="Site search" class="dropdown-toggle" data-toggle="dropdown" style="cursor: pointer;">
+
+					<div class="dropdown-menu p-0 border-0 b-search">
+						<label for="site-search" style="display:none;">Site search</label>
+				        <input type="text" class="form-control float-left b-site-search" id="site-search" placeholder="Search" style="width: 150px; border-radius: 0;">
+					    <div class="input-group-btn float-left">
+					      <button class="btn" type="submit" style="border-radius: 0; background: #505050; color: white; box-shadow: 0 0 0 0.2rem rgba(0,123,255,0);"> 
+					      	<span style="display:none;">Search</span>
+					        <span class="fas fa-search"></span>
+					      </button>
+					    </div>
+				    </div>
+				</div>
+
+				<div class="d-inline-block h-100 px-3 dropdown">
+					<img src="/GeoDashboard/images/icons/ico-social.png" alt="social sites links" title="Social links" class="dropdown-toggle" data-toggle="dropdown" style="cursor: pointer;">
+
+					<div class="dropdown-menu b-social-dropdown" style="min-width: 50px; width: 50px">
+				        <a href="javascript:void(0)" class="dropdown-item"> <span style="display:none;">Facebook link</span><span class="fab fa-facebook-f"></span> </a>
+				        <a href="javascript:void(0);" class="dropdown-item"> <span style="display:none;">Twitter link</span><span class="fab fa-twitter"></span> </a>
+				        <a href="javascript:void(0)" class="dropdown-item"> <span style="display:none;">Youtube link</span><span class="fab fa-youtube"></span> </a>
+				    </div>
+				</div>
+				
+
+				<div class="d-inline-block h-100 px-3">
+					<a href="#b-homedb" class="align-self-center b-skiptomain" title="Skip to main content">
+						<img src="/GeoDashboard/images/icons/ico-skip.png" alt="skip to main content icon">
+					</a>
+				</div>
+
+				<div class="d-inline-block h-100 px-3">
+					<img src="/GeoDashboard/images/icons/ico-accessibility.png" alt="accessibility icon" title="Accessibility Dropdown" class="dropdown-toggle" data-toggle="dropdown" style="cursor: pointer;">
+
+					<div class="dropdown-menu b-accessibility-dropdown" style="min-width: 50px; width: 50px">
+				        <a href="javascript:void(0);" class="dropdown-item" title="Increase font size"> <span class="font-weight-bold"> A<sup>+</sup> </span> </a>
+				        <a href="javascript:void(0)" class="dropdown-item" title="Reset font size"> <span class="font-weight-bold"> A </span> </a>
+				        <a href="javascript:void(0);" class="dropdown-item" title="Decrease font size"> <span class="font-weight-bold"> A<sup>-</sup> </span> </a>
+				        <a href="javascript:void(0)" class="dropdown-item bg-dark" title="High contrast"> <span class="font-weight-bold text-white"> A </span> </a>
+				    </div>
+				</div>
+
+				<div class="d-inline-block h-100 px-3">
+					<a href="javascript:void(0)" title="Sitemap">
+						<img src="/GeoDashboard/images/icons/ico-sitemap.png" alt="sitemap icon">
+					</a>
+				</div>
+
+			</div>
+			
+		</div>
+		
+	</div>
+
+	<!-- Header -->
+	<div class="container-fluid clearfix" id="b-header">
+		<div class="float-left d-flex h-100">
+			<img src="/GeoDashboard/images/bor_logo.png" class="align-self-center b-emblem-image" style="width:100px;" title="National Emblem of India" alt="emblem of india logo">
+		</div>
+
+		<div class="float-left d-flex h-100">
+			<h2 class="align-self-center pl-3 b-appname"><span class="font-weight-bold">Digitization of Cadastral Maps and Geo Referencing</span> <br><span class="b-appfullname"> (Dashboard)</span></h2>
+		</div>
+	</div>
+	
+	<!-- Global Navigation -->
+	<div class="globalnav-bg">
+		<div class="container-fluid">
+			<nav class="navbar navbar-expand-sm navbar-dark px-0">
+				<div class="d-flex w-100 b-nav-mobile">
+					<button class="navbar-toggler align-self-center b-btn-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar" onclick="myFunction(this)">
+						<span style="display:none;">Menu</span>
+						<div>
+						  <div class="bar1"></div>
+						  <div class="bar2"></div>
+						  <div class="bar3"></div>
+						</div>
+					</button>
+					<a href="https://upbhulekh.gov.in/" class="btn btn-outline-light align-self-center ml-auto b-btn-login">
+						Back to Home
+					</a>
+					
+				</div>
+				
+				<div class="collapse navbar-collapse" id="collapsibleNavbar">
+					<ul class="navbar-nav main-menu d-flex">
+						<li class="nav-item d-block"> <a href="/GeoDashboard/public_dashboard" class="nav-link">Dashboard</a> </li>
+						<li class="nav-item d-block"> <a href="/GeoDashboard/unavailable_maps" class="nav-link">Unavailable Maps</a> </li>
+						<li class="nav-item d-block"> <a href="/GeoDashboard/plot_count" class="nav-link">Plot Count</a> </li>
+						<li class="nav-item d-block ml-auto b-loginbut"> <a href="https://upbhulekh.gov.in/" class="nav-link">Back to Home</a></li>
+						
+					</ul>
+				</div>
+
+			</nav>
+		</div>
+	</div>
+
+	<script>
+function myFunction(x) {
+  x.classList.toggle("change");
+}
+</script>
+	
+
+
+	<div class="my-5" id="b-homedb">
+
+			<div class="container-fluid">
+				
+				<div class="">
+					<div class="row text-center">
+						<div class="col-md-1">
+							<div class="form-group">
+								<label for="stateCode">State</label>
+							</div>
+						</div>
+						<div class="col-md-2">
+							<div class="form-group">
+								<select name="stateCode" class="form-control">
+									<option value="0">Uttar Pradesh</option>   
+								</select>
+							</div>
+						</div>
+						<div class="col-md-1">
+							<div class="form-group">
+								<label for="districtCode">District:</label>
+							</div>
+						</div>
+						<div class="col-md-2">
+							<div class="form-group">
+								<select name="districtCode" class="form-control" id="districtDash">
+									<option value="">चयन करे</option>
+									
+							       		<option  value="146">Agra (आगरा)</option>   
+							   		
+							       		<option  value="143">Aligarh (अलीगढ़)</option>   
+							   		
+							       		<option  value="178">Ambedkarnagar (अम्बेडकरनगर)</option>   
+							   		
+							       		<option  value="203">Amethi (अमेठी)</option>   
+							   		
+							       		<option  value="137">Amroha (अमरोहा)</option>   
+							   		
+							       		<option  value="162">Auraya (औरैया)</option>   
+							   		
+							       		<option  value="177">Ayodhya (अयोध्या)</option>   
+							   		
+							       		<option  value="191">Azamgarh (आजमगढ)</option>   
+							   		
+							       		<option  value="149">Badaun (बदायूँ)</option>   
+							   		
+							       		<option  value="139">Bagpat (बागपत)</option>   
+							   		
+							       		<option  value="193">Ballia (बलिया)</option>   
+							   		
+							       		<option  value="182">Balrampur (बलरामपुर)</option>   
+							   		
+							       		<option  value="170">Banda (बाँदा)</option>   
+							   		
+							       		<option  value="176">Barabanki (बाराबंकी)</option>   
+							   		
+							       		<option  value="150">Bareilly (बरेली)</option>   
+							   		
+							       		<option  value="185">Basti (बस्ती)</option>   
+							   		
+							       		<option  value="180">Behraich (बहराइच)</option>   
+							   		
+							       		<option  value="198">Bhadohi (भदोही)</option>   
+							   		
+							       		<option  value="134">Bijnor (बिजनौर)</option>   
+							   		
+							       		<option  value="142">Bulandshahar (बुलन्द शहर)</option>   
+							   		
+							       		<option  value="196">Chandauli (चन्दौली)</option>   
+							   		
+							       		<option  value="171">Chitrakoot (चित्रकूट)</option>   
+							   		
+							       		<option  value="190">Deoria (देवरिया)</option>   
+							   		
+							       		<option  value="201">Etah (एटा)</option>   
+							   		
+							       		<option  value="161">Etawah (इटावा)</option>   
+							   		
+							       		<option  value="159">Farrukhabad (फर्रूखाबाद)</option>   
+							   		
+							       		<option  value="172">Fatehpur (फतेहपुर)</option>   
+							   		
+							       		<option  value="147">Firozabad (फिरोजाबाद)</option>   
+							   		
+							       		<option  value="141">Gbnagar (गौतम बुद्ध नगर)</option>   
+							   		
+							       		<option  value="140">Ghaziabad (गाजियाबाद)</option>   
+							   		
+							       		<option  value="195">Ghazipur (गाजीपुर)</option>   
+							   		
+							       		<option  value="183">Gonda (गोंडा)</option>   
+							   		
+							       		<option  value="188">Gorakhpur (गोरखपुर)</option>   
+							   		
+							       		<option  value="168">Hamirpur (हमीरपुर)</option>   
+							   		
+							       		<option  value="204">Hapur (हापुड़)</option>   
+							   		
+							       		<option  value="155">Hardoi (हरदोई)</option>   
+							   		
+							       		<option  value="144">Hathras (हाथरस)</option>   
+							   		
+							       		<option  value="165">Jalaun (जालौन)</option>   
+							   		
+							       		<option  value="194">Jaunpur (जौनपुर)</option>   
+							   		
+							       		<option  value="166">Jhansi (झांसी)</option>   
+							   		
+							       		<option  value="160">Kannauj (कन्नौज)</option>   
+							   		
+							       		<option  value="163">Kanpurdehat (कानपुर देहात)</option>   
+							   		
+							       		<option  value="164">Kanpurnagar (कानपुर नगर)</option>   
+							   		
+							       		<option  value="202">Kasganj (कासगंज)</option>   
+							   		
+							       		<option  value="174">Kaushambhi (कौशाम्बी)</option>   
+							   		
+							       		<option  value="153">Kheri (खीरी)</option>   
+							   		
+							       		<option  value="189">Kushinagar (कुशीनगर)</option>   
+							   		
+							       		<option  value="167">Lalitpur (ललितपुर)</option>   
+							   		
+							       		<option  value="157">Lucknow (लखनऊ)</option>   
+							   		
+							       		<option  value="187">Maharajganj (महाराजगंज)</option>   
+							   		
+							       		<option  value="169">Mahoba (महोबा)</option>   
+							   		
+							       		<option  value="148">Mainpuri (मैनपुरी)</option>   
+							   		
+							       		<option  value="145">Mathura (मथुरा)</option>   
+							   		
+							       		<option  value="192">Mau (मऊ)</option>   
+							   		
+							       		<option selected value="138">Meerut (मेरठ)</option>   
+							   		
+							       		<option  value="199">Mirzapur (मिर्जापुर)</option>   
+							   		
+							       		<option  value="135">Moradabad (मुरादाबाद)</option>   
+							   		
+							       		<option  value="133">Muzaffarnagar (मुजफफर नगर)</option>   
+							   		
+							       		<option  value="151">Pilibhit (पीलीभीत)</option>   
+							   		
+							       		<option  value="173">Pratapgarh (प्रतापगढ)</option>   
+							   		
+							       		<option  value="175">Prayagraj (प्रयागराज)</option>   
+							   		
+							       		<option  value="158">Raebareli (रायबरेली)</option>   
+							   		
+							       		<option  value="136">Rampur (रामपुर)</option>   
+							   		
+							       		<option  value="132">Saharanpur (सहारनपुर)</option>   
+							   		
+							       		<option  value="205">Sambhal (सम्भल)</option>   
+							   		
+							       		<option  value="186">Santkabirnagar (सन्तकबीर नगर)</option>   
+							   		
+							       		<option  value="152">Shahjahanpur (शाहजहांपुर)</option>   
+							   		
+							       		<option  value="206">Shamli (शामली)</option>   
+							   		
+							       		<option  value="181">Shravasti (श्रावस्ती)</option>   
+							   		
+							       		<option  value="184">Sidharthnagar (सिद्धार्थनगर)</option>   
+							   		
+							       		<option  value="154">Sitapur (सीतापुर)</option>   
+							   		
+							       		<option  value="200">Sonbhadra (सोनभद्र)</option>   
+							   		
+							       		<option  value="179">Sultanpur (सुल्तानपुर)</option>   
+							   		
+							       		<option  value="156">Unnao (उन्नाव)</option>   
+							   		
+							       		<option  value="197">Varanasi (वाराणसी)</option>   
+							   		
+								</select>
+							</div>
+						</div>
+						<div class="col-md-1">
+							<div class="form-group">
+								<label for="districtCode">Tehsil:</label>
+							</div>
+						</div>
+						<div class="col-md-2">
+							<div class="form-group">
+								<select name="tehsilCode" class="form-control" id="tehsilDash">
+									<option value="">चयन करे</option>
+									
+							       		<option  value="00733">Mawana (मवाना)</option>   
+							   		
+							       		<option  value="00734">Meerut Sadar (सदर)</option>   
+							   		
+							       		<option selected value="00732">Sardhana (सरधना)</option>   
+							   		
+								</select>
+							</div>
+						</div>
+						<div class="col-md-1">
+							<div class="form-group">
+								<label>&nbsp;</label>
+							</div>
+						</div>
+						<div class="col-md-2">
+							<div class="form-group">
+								<a href="/GeoDashboard/public_report" class="btn btn-success">Complete Report</a>
+							</div>
+						</div>
+					</div>
+					
+					<hr style="margin-bottom:30px;">
+					
+					<div class="row text-center" id="sortable-cards">
+					    <div class="col-md-12 p-4 table-responsive">
+			        		<table class="table table-striped table-hover"> <!--text-nowrap-->
+								<thead>
+									<tr>
+										<th>S.No.</th>
+										<th>District</th>
+										
+										<th>Tehsil</th>
+										
+										
+										<th>Village</th>
+										<th>Village Code</th>
+										
+										<th>Revenue Village</th>
+										<th>Village Khatauni</th>
+										<th>Scannable Village</th>
+										<th>Scanned Village</th>
+										<th>Verified Village</th>
+										<th>Linked Village (Bhunaksha)</th>
+										<th>Geo Reference Village</th>
+										<th>Remaining Village</th>
+										<th>Scannable Mapsheet</th>
+										<th>Scanned Mapsheet</th>
+										<th>Verified Mapsheet</th>
+										<th>Linked Mapsheet (Bhunaksha)</th>
+										<th>Geo Reference Mapsheet</th>
+										<th>Remaining Mapsheet</th>
+									</tr>
+								</thead>
+								<tbody>
+									
+									
+									
+									
+									
+									
+									
+									
+									
+									
+									
+									
+									
+									<tr>
+										<td>1</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>अखत्यारपुर</td>
+										<td>118659</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>2</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>अझौता</td>
+										<td>118686</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>3</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>अटेरना</td>
+										<td>118618</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>4</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>अन्दावली</td>
+										<td>118700</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>5</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>आलम गिरपुर फरीदपुर</td>
+										<td>118607</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>6</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>ईकडी</td>
+										<td>118598</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>7</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>उलखपुर</td>
+										<td>118706</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>8</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>एतमाद नगर अलीपुर</td>
+										<td>118628</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>9</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>औरंगनगर राडधना</td>
+										<td>118609</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>10</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कक्केपुर</td>
+										<td>118595</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>11</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कनौडा</td>
+										<td>118651</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>12</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कपसाढ</td>
+										<td>118635</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>13</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कमरूद़दीन नगर मढिंयाई</td>
+										<td>118631</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>14</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>करनावल देहात</td>
+										<td>118592</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>15</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कालन्द</td>
+										<td>118574</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>16</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कालन्दी</td>
+										<td>118572</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>17</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कुलन्जन</td>
+										<td>118626</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>18</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कैली</td>
+										<td>118632</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>19</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>कैलौता</td>
+										<td>118678</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>20</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खनौदा</td>
+										<td>118704</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>21</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खांजापुर कुशावली</td>
+										<td>118617</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>22</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खिर्वा जलालपुर</td>
+										<td>118601</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>23</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खिर्वा नौआबाद</td>
+										<td>118670</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>24</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खिवाई</td>
+										<td>118591</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>25</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खेडा</td>
+										<td>118610</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>26</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खेडी कलां</td>
+										<td>118590</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>27</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खेडी जटरान</td>
+										<td>118633</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>28</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>खेडी टप्पा लावड</td>
+										<td>118685</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>29</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>गेसूपुर बफावत</td>
+										<td>118668</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>30</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>गोटका</td>
+										<td>118580</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>31</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>चरला</td>
+										<td>118694</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>32</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>चान्दना</td>
+										<td>118623</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>33</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>चिन्दौडी टप्पा लावड</td>
+										<td>118696</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>34</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>चिरौडी</td>
+										<td>118663</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>35</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>छबडिया</td>
+										<td>118622</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>36</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>छुर</td>
+										<td>118575</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>37</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जमालपुर गोमा</td>
+										<td>118652</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>38</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जमालपुर जलालपुर</td>
+										<td>118697</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>39</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जलालपुर अक्खेपुर</td>
+										<td>118615</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>40</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जलालाबाद उर्फ जलालपुर</td>
+										<td>118703</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>41</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जसडसुलताननगर</td>
+										<td>118584</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>42</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जसरतपुर</td>
+										<td>118650</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>43</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जाटौली</td>
+										<td>218825</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>44</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जाफर नगर बेगमा बाद</td>
+										<td>118630</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>45</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जाफराबाद दुर्वेशपुर</td>
+										<td>118602</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>46</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जीतपुर</td>
+										<td>118648</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>47</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जुल्हेडा</td>
+										<td>118624</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>48</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जेवरी</td>
+										<td>118675</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>49</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>जैनपुर</td>
+										<td>118687</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>50</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>झिटकरी</td>
+										<td>118620</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>51</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>टांडा</td>
+										<td>118634</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>52</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>टांडी</td>
+										<td>118690</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>53</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>टेहरकी</td>
+										<td>118629</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>54</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>डाहर</td>
+										<td>118583</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>55</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>दबथुवा</td>
+										<td>118605</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>56</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>दबथुवा गढी</td>
+										<td>118606</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>57</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>दादरी</td>
+										<td>118639</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>58</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>दुल्हेडा चौहान</td>
+										<td>118680</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>59</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>देवलीखेडा उर्फ जैनपुर</td>
+										<td>118587</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>60</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>दौराला</td>
+										<td>218830</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>61</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>दौराला (टाउन)</td>
+										<td>218831</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>62</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>दौलतपुर</td>
+										<td>118616</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>63</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>धनवाली</td>
+										<td>118582</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>64</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>धन्जू</td>
+										<td>118679</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>65</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>नंगला आर्डर</td>
+										<td>118621</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>66</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>नंगला राठी</td>
+										<td>118645</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>67</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>नंगला सानी</td>
+										<td>118640</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>68</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>नंगली आजड सलेमपुर</td>
+										<td>118691</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>69</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>नंगली मजरा मटौर</td>
+										<td>118656</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>70</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>नंगली सधारन</td>
+										<td>118644</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>71</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>नाहली</td>
+										<td>118611</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>72</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>निहोरी</td>
+										<td>118693</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>73</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पनवाडी</td>
+										<td>118665</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>74</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पांचली बुजुर्ग</td>
+										<td>118579</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>75</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पाथौली</td>
+										<td>118593</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>76</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पाली</td>
+										<td>118573</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>77</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पावली खास</td>
+										<td>118671</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>78</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पावली खुर्द</td>
+										<td>118672</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>79</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पिठलोकर</td>
+										<td>118571</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>80</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>पौहल्ली</td>
+										<td>118673</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>81</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बटजेवरा</td>
+										<td>118674</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>82</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बडकली नेकपुर</td>
+										<td>118655</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>83</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बदरूददीन नगर नानू</td>
+										<td>118597</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>84</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बपरसा</td>
+										<td>118669</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>85</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बपारसी</td>
+										<td>118578</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>86</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बहराला</td>
+										<td>118677</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>87</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बहादर पुर</td>
+										<td>118603</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>88</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बिहटा</td>
+										<td>118702</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>89</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>बुबक पुर</td>
+										<td>118604</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>90</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>भरोटा</td>
+										<td>118649</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>91</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>भलसौना</td>
+										<td>118600</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>92</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>भांभौरी</td>
+										<td>118612</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>3</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>93</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>भावा नंगला</td>
+										<td>118594</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>94</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>भूनी</td>
+										<td>118589</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>95</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मछरी</td>
+										<td>118664</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>96</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मटौर</td>
+										<td>118661</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>97</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मण्डौरा</td>
+										<td>118643</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>98</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मदारपुरा</td>
+										<td>118627</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>99</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मदारीपुर</td>
+										<td>118642</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>100</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मवी मीरा</td>
+										<td>118684</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>101</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>महलका</td>
+										<td>118695</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>102</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>महादेव</td>
+										<td>118619</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>103</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मामूरपुर उर्फ देदवा</td>
+										<td>118699</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>104</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मामूरी</td>
+										<td>118654</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>105</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मीठेपुर</td>
+										<td>118689</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>106</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मुकर्रबपुर पल्‍हेडा</td>
+										<td>218832</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>107</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मुखत्‍यारपुर नंगला</td>
+										<td>118707</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>108</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मुल्हेडा</td>
+										<td>118576</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>109</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मेहरमती गणेशपुर</td>
+										<td>118596</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>110</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मैथना इन्द्र सिहं</td>
+										<td>118705</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>111</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मैनापुठी</td>
+										<td>118586</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>112</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मैल</td>
+										<td>118701</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>113</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मोहनीपुर</td>
+										<td>118653</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>114</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मौ0अक0चकबन्दी आबाद</td>
+										<td>118638</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>115</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मौ0अक0चकबन्दी कपसाढ</td>
+										<td>118636</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>116</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मौजमाबाद ज्वालागढ</td>
+										<td>118614</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>117</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>मौहम्मदपुर हायक</td>
+										<td>118662</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>118</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>रतौली</td>
+										<td>118599</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>119</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>रसूलपुर मुराद नगर</td>
+										<td>118692</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>120</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>राजपुर मोमिन</td>
+										<td>118608</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>121</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>रिठाली</td>
+										<td>118581</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>122</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>रूहासा</td>
+										<td>118637</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>123</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>रोशनपुर डोरली</td>
+										<td>218833</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>124</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>लावड खास</td>
+										<td>118688</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>125</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>लावड खास ( U.A.Z.A)</td>
+										<td>218835</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>126</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>लावड जान अली</td>
+										<td>118683</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>127</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>लावड जान अलीZA</td>
+										<td>218837</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>128</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>लावडी हिरनपुर</td>
+										<td>118698</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>129</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>लोईया</td>
+										<td>118658</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>130</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>वलीदपुर</td>
+										<td>118657</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>131</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>शाहपुर जदीद</td>
+										<td>118646</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>132</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>शाहपुर पीरपुर</td>
+										<td>118641</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>133</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सकौती</td>
+										<td>118647</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>134</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>समसपुर</td>
+										<td>118682</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>135</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>समसपुर सुरानी</td>
+										<td>118667</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>136</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>समौली सलेमपुर</td>
+										<td>118660</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>137</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सरधना ग्रामीण</td>
+										<td>118625</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>7</td>
+										<td>7</td>
+										<td>7</td>
+										<td>7</td>
+										<td>7</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>138</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सरसवा</td>
+										<td>118681</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>139</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सरूरपुर खुर्द</td>
+										<td>118588</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>140</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सरोली विरान</td>
+										<td>118577</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>141</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सलावा</td>
+										<td>118613</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>4</td>
+										<td>0</td>
+										<td>4</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>142</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सलावा (आंशिक)</td>
+										<td>218824</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>143</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सहीपुर दौराला</td>
+										<td>118666</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>144</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>सिवाया जमाउल्लापुर</td>
+										<td>118676</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									<tr>
+										<td>145</td>
+										
+									   	
+									   	
+									   	<td><a href="/GeoDashboard/public_report?distCode=138">Meerut</a></td>
+										<td>Sardhana</td>
+									   	
+									   	
+										
+										
+										<td>हर्रा</td>
+										<td>118585</td>
+										
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>1</td>
+										<td>0</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>2</td>
+										<td>0</td>
+										
+										
+										
+									</tr>
+									
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+										
+									
+									
+									<tr>
+										
+										
+										
+										<th colspan="5">Total</th>
+										
+										<th>145</th>
+										<th>145</th>
+										<th>139</th>
+										<th>139</th>
+										<th>139</th>
+										<th>139</td>
+										<th>138</th>
+										<th>1</th>
+										<th>207</th>
+										<th>207</th>
+										<th>207</th>
+										<th>207</th>
+										<th>203</th>
+										<th>4</th>
+									</tr>
+									
+								</tbody>
+							</table>
+			        	</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<!----------- Footer ------------>
+	<div class="footer-bs">
+	    <footer class="container">
+	        <div class="text-center b-footer-credit" style="color: #000!important">
+	        	Designed, developed and hosted by <a class="font-weight-bold" href="https://www.nic.in/">National Informatics Centre, UP State Unit, Lucknow</a>
+	        </div>
+	    </footer>
+	</div>
+
+  <!-- Bootstrap core JavaScript -->
+  <script src="/GeoDashboard/vendor/jquery/jquery.min.js"></script>
+  <script src="/GeoDashboard/vendor/bootstrap/js/bootstrap.min.js"></script>
+  <script src="/GeoDashboard/js/jquery.slicknav.min.js"></script>
+
+  <!-- Menu Toggle Script -->
+  <script>
+    $("#menu-toggle").click(function(e) {
+      e.preventDefault();
+      $("#wrapper").toggleClass("toggled");
+    });
+  
+  	$("#districtDash").change(function(){
+	    var districtcode = $(this).val();
+	    $.ajax({
+	        type: 'GET',
+	        url: "/GeoDashboard/public_report_data?distCode=" + districtcode,
+	        success: function(data) {
+	        	$('#sortable-cards').html(data);
+	        },
+	        error:function(){
+	            alert("error");
+	        }
+	    });
+	    $.ajax({
+	        type: 'GET',
+	        url: "/GeoDashboard/get_tehsils?distCode=" + districtcode,
+	        success: function(data){
+	            var options = $('#tehsilDash'), option="";
+	            options.empty();
+	            option = '<option value="">चयन करे</option>';
+	            for(var i=0; i<data.length; i++){
+	                option = option + "<option value='"+data[i].tehsilCodeCensus + "'>"+ data[i].tnameEng + " ("+ data[i].tname +")</option>";
+	            }
+	            options.append(option);
+	        },
+	        error:function(){
+	            alert("error");
+	        }
+	    });
+	});
+  
+  	$("#tehsilDash").change(function(){
+	    var districtcode = $('#districtDash').val();
+	    var tehsilcode = $(this).val();
+	    $.ajax({
+	        type: 'GET',
+	        url: "/GeoDashboard/public_report_data?distCode=" + districtcode + "&tehsilCode=" + tehsilcode,
+	        success: function(data) {
+	        	$('#sortable-cards').html(data);
+	        },
+	        error:function(){
+	            alert("error");
+	        }
+	    });
+	});
+  </script>
+
+  <script src="/GeoDashboard/vendor/jquery-ui/jquery-ui.js"></script>
+    
+</body>
+</html>

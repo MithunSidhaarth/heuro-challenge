@@ -1,0 +1,45 @@
+# Heuro challenge ontology, Mataur land study area (RDF/Turtle)
+@prefix h:   <https://example.org/heuro/ontology#> .
+@prefix hi:  <https://example.org/heuro/instance#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ---- classes ----
+h:Parcel            a owl:Class ; rdfs:comment "A recorded land parcel (khasra/gata)." .
+h:Khasra            a owl:Class ; rdfs:comment "Plot number identifier within a village." .
+h:Khata             a owl:Class ; rdfs:comment "Record-of-rights account grouping co-owners." .
+h:Owner             a owl:Class ; rdfs:comment "Recorded khatedar (individual, possibly minor under guardianship)." .
+h:AdministrativeUnit a owl:Class .
+h:Village           a owl:Class ; rdfs:subClassOf h:AdministrativeUnit .
+h:Tehsil            a owl:Class ; rdfs:subClassOf h:AdministrativeUnit .
+h:District          a owl:Class ; rdfs:subClassOf h:AdministrativeUnit .
+h:State             a owl:Class ; rdfs:subClassOf h:AdministrativeUnit .
+h:Infrastructure    a owl:Class .
+h:Road              a owl:Class ; rdfs:subClassOf h:Infrastructure .
+h:RailwayStation    a owl:Class ; rdfs:subClassOf h:Infrastructure .
+h:RailwayLine       a owl:Class ; rdfs:subClassOf h:Infrastructure .
+h:WaterBody         a owl:Class ; rdfs:subClassOf h:Infrastructure .
+h:ClimateObservation a owl:Class ; rdfs:comment "Daily NASA POWER observation at a point." .
+h:SatelliteImage    a owl:Class ; rdfs:comment "EO raster reference (GIBS/AppEEARS/Bhuvan)." .
+h:MutationOrder     a owl:Class ; rdfs:comment "Revenue-court / succession order changing recorded rights." .
+
+# ---- object properties ----
+h:ownedBy       a owl:ObjectProperty ; rdfs:domain h:Parcel ; rdfs:range h:Owner .
+h:hasKhasra     a owl:ObjectProperty ; rdfs:domain h:Parcel ; rdfs:range h:Khasra .
+h:hasKhata      a owl:ObjectProperty ; rdfs:domain h:Parcel ; rdfs:range h:Khata .
+h:locatedIn     a owl:ObjectProperty ; a owl:TransitiveProperty .
+h:near          a owl:ObjectProperty ; rdfs:domain h:Parcel ; rdfs:range h:Infrastructure .
+h:hasClimateObservation a owl:ObjectProperty ; rdfs:domain h:Parcel ; rdfs:range h:ClimateObservation .
+h:observedIn    a owl:ObjectProperty ; rdfs:comment "links an observation or parcel to its EO/data source." .
+h:hasMutation   a owl:ObjectProperty ; rdfs:domain h:Parcel ; rdfs:range h:MutationOrder .
+h:hasAlias      a owl:ObjectProperty ; rdfs:comment "canonical name -> alternate designation, e.g. NH-334 -> NH-58." .
+
+# ---- datatype properties ----
+h:areaHectare   a owl:DatatypeProperty ; rdfs:domain h:Parcel ; rdfs:range xsd:decimal .
+h:shareFraction a owl:DatatypeProperty ; rdfs:comment "verbatim recorded share, e.g. '62/250'." .
+h:officialCode  a owl:DatatypeProperty ; rdfs:comment "LGD/census administrative code." .
+h:tempC         a owl:DatatypeProperty .
+h:precipMm      a owl:DatatypeProperty .
+h:solarKwhM2    a owl:DatatypeProperty .
+h:provenance    a owl:DatatypeProperty ; rdfs:comment "source, access date and normalization rule for the value." .

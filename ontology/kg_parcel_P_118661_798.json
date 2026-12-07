@@ -1,0 +1,152 @@
+[
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 01"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 02"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 03"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 04"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 05"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 06"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 07"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 08"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 09"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 10"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 11"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 12"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 13"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 14"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 15"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "owned_by",
+  "o": "Owner 16"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "has_khasra",
+  "o": "Khasra 798"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "has_khata",
+  "o": "Khata 00155"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "located_in",
+  "o": "Village Mataur (118661)"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "near",
+  "o": "RailwayLine Eastern Dedicated Freight Corridor (EDFC)"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "near",
+  "o": "RailwayStation Daurala [OSM_node_6125521634]"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "near",
+  "o": "Road Underpass [OSM_way_1303842030]"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "near",
+  "o": "Road NH-334 [OSM_way_105776126]"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "near",
+  "o": "Road MDR101W [OSM_way_1337329009]"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "near",
+  "o": "RailwayLine Modipuram Depot [OSM_node_7944688624]"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "near",
+  "o": "RailwayStation New Sakoti [OSM_way_1469763340]"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "observed_in",
+  "o": "NASA GIBS image GIBS_MODIS_2026-10-15"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "has_mutation",
+  "o": "inheritance case 20211113800732002852"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "has_mutation",
+  "o": "correction case RK-518/30-7-25"
+ },
+ {
+  "s": "P_118661_798",
+  "p": "has_climate_observation",
+  "o": "NASA POWER daily x31 (Oct 2026)"
+ }
+]
